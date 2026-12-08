@@ -12,10 +12,6 @@ from hlguard.models import NewsItem, Snapshot
 from hlguard.runtime import build_deps, get_proposal
 
 
-def scenario_path(root: Path | None = None) -> Path:
-    return (root or find_root()) / "evals" / "scenarios.json"
-
-
 def load_scenarios(root: Path | None = None) -> list[dict]:
     base = root or find_root()
     raw = json.loads((base / "evals" / "scenarios.json").read_text())

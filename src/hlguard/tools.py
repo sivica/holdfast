@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from hlguard.approval import ApprovalError
-from hlguard.config import Settings
 from hlguard.errors import ConfigError, LiveTradingError, MarketError
 from hlguard.live import assert_live_allowed, execute_live
 from hlguard.market import load_snapshots
@@ -167,7 +166,3 @@ def _maybe_lev(value: object) -> int | None:
         return parse_leverage(value)
     except InvalidOrder:
         return None
-
-
-def account_for_policy(settings: Settings, state: dict) -> dict:
-    return state
